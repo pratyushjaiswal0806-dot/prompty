@@ -1,0 +1,31 @@
+services:
+  postgres:
+    image: postgres:16
+    container_name: promptcompiler-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: promptcompiler
+      POSTGRES_PASSWORD: promptcompiler
+      POSTGRES_DB: promptcompiler
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U promptcompiler"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  redis:
+    image: redis:7
+    container_name: promptcompiler-redis
+    restart: unless-stopped
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+
+volumes:
+  postgres_data:
+  redis_data:

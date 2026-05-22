@@ -1,0 +1,15 @@
+{
+    "provider": "openai",
+    "model": "gpt-4o-mini",
+    "messages": [
+        {
+            "role": "system",
+            "content": "@pin You are a helpful assistant."
+        },
+        {
+            "role": "user",
+            "content": "My app crashes during login"
+        }
+    ],
+    "target_token_budget": 4000
+}
